@@ -11,9 +11,9 @@ if ! ui_require_gum; then
 fi
 
 rediscover() {
-  local out rc
-  out="$(adapter_refresh_state 2>&1)"; rc=$?
-  if [[ $rc -eq 2 ]]; then adapter_choose_from_discovery "$out" || true; fi
+  local rc=0
+  adapter_refresh_state || rc=$?
+  if [[ $rc -eq 2 ]]; then adapter_choose_from_discovery "$ADAPTER_DISCOVERY_MENU" || true; fi
   [[ "$ADAPTER_STATUS" == CONNECTED ]] && adapter_detect_protocol || true
 }
 rediscover
