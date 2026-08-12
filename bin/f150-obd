@@ -63,7 +63,9 @@ system_check() {
   command -v "$(config_get python_bin)" >/dev/null && py_s=PASS || py_s=FAIL
   "$(config_get python_bin)" -c 'import serial' >/dev/null 2>&1 && serial_s=PASS || serial_s=FAIL
   [[ -z "$ADAPTER_DEVICE" || -r "$ADAPTER_DEVICE" && -w "$ADAPTER_DEVICE" ]] && access_s=PASS || access_s=WARN
-  gum table --columns Check,Status --separator ',' --rows "gum,$gum_s" "python,$py_s" "pyserial,$serial_s" "serial-access,$access_s"
+  printf 'gum,%s\npython,%s\npyserial,%s\nserial-access,%s\n' \
+    "$gum_s" "$py_s" "$serial_s" "$access_s" \
+    | gum table --columns Check,Status --separator ','
   [[ "$serial_s" == FAIL ]] && echo "Install: sudo apt install python3-serial"
   ui_pause
 }
