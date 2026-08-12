@@ -37,7 +37,11 @@ adapter_refresh_state() {
   case "$first" in
     SELECT$'\t'*)
       IFS=$'\t' read -r _ ADAPTER_STABLE_ID ADAPTER_DEVICE ADAPTER_BAUD ADAPTER_IDENTITY <<< "$first"
-      ADAPTER_STATUS="CONNECTED"; return 0 ;;
+      ADAPTER_STATUS="CONNECTED"
+      if [[ "$(config_get preferred_adapter_id)" != "$ADAPTER_STABLE_ID" ]]; then
+        config_set preferred_adapter_id "$ADAPTER_STABLE_ID"
+      fi
+      return 0 ;;
     MULTI) ADAPTER_DISCOVERY_MENU="$parsed"; return 2 ;;
     *) adapter_reset_state; return 1 ;;
   esac
