@@ -2,7 +2,15 @@
 
 Terminal tooling for safely interrogating an ELM327-compatible FORScan adapter on the 2004 F-150 diagnostic network.
 
-> **Ready for the first truck field test:** follow [`QUICKSTART.md`](QUICKSTART.md) for the exact Ubuntu setup, HS-CAN connection sequence, dashboard workflow, expected first responses, log locations, and troubleshooting steps.
+> **New here? Start with [`START_HERE.md`](START_HERE.md).** It points to the correct first-run, Ford-specific, and command-reference workflows.
+
+## Documentation map
+
+- [`START_HERE.md`](START_HERE.md) — orientation and recommended order of operations
+- [`FIRSTRUN.md`](FIRSTRUN.md) — first real truck session, commands, expected results, and failure scenarios
+- [`FORDRUN.md`](FORDRUN.md) — Ford-specific read-only Service `0x22` experiments and header research
+- [`COMMAND_REFERENCE.md`](COMMAND_REFERENCE.md) — ELM327 AT commands, OBD-II services/PIDs, response formats, formulas, and safety classifications
+- [`QUICKSTART.md`](QUICKSTART.md) — compact Ubuntu setup and field-test runbook
 
 ## v0.1 architecture
 
@@ -27,7 +35,7 @@ The recommended first test is deliberately conservative:
 9. Preserve the generated session logs/JSON.
 10. After that succeeds, start the engine and repeat the quick probe for live RPM/sensor data.
 
-See [`QUICKSTART.md`](QUICKSTART.md) before heading to the truck.
+For full expected outputs and manual verification commands, use [`FIRSTRUN.md`](FIRSTRUN.md).
 
 ## Ubuntu dependencies
 
@@ -73,6 +81,8 @@ The green read-only console initially permits these command families:
 For example, `04` (clear DTCs) is rejected before reaching the adapter.
 
 The red unrestricted console passes commands through intentionally. Every unrestricted command is logged and the mode is never persisted.
+
+See [`COMMAND_REFERENCE.md`](COMMAND_REFERENCE.md) for command meanings and expected response patterns.
 
 ## Logs and config
 
