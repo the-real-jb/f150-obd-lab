@@ -16,6 +16,17 @@ The application starts in **READ-ONLY** mode and is designed to fail back to REA
 
 For initial vehicle work, stay in READ-ONLY mode. The unrestricted console exists for deliberate advanced work but is not needed for the first diagnostic sessions.
 
+## Host systems
+
+The project is expected to work on Debian/Ubuntu-family Linux systems.
+
+Current workflow:
+
+- **Desktop development machine:** Ubuntu
+- **Field laptop used at the truck:** Linux Mint
+
+Because Linux Mint is Ubuntu/Debian based, the `apt`, `dialout`, PySerial, Gum, `/dev/serial/by-id`, and `/dev/ttyUSB*` instructions in these docs apply to both unless a distro-specific exception is called out.
+
 ## Hardware setup
 
 Initial PCM testing assumes:
@@ -23,7 +34,7 @@ Initial PCM testing assumes:
 - 2004 Ford F-150, 5.4L V8
 - USB ELM327/FORScan-style adapter
 - manual switch in **HS-CAN** position
-- Ubuntu laptop
+- Linux Mint field laptop (Ubuntu desktop is also supported for bench/development work)
 
 Do not use the MS-CAN switch position for the initial PCM session.
 
@@ -85,7 +96,7 @@ A useful first result is not necessarily perfect decoded data. The first milesto
 - `FIRSTRUN.md` — first adapter/vehicle session, exact commands, expected results, troubleshooting
 - `FORDRUN.md` — Ford-specific PCM reads and Service 0x22 experiments
 - `COMMAND_REFERENCE.md` — ELM327 AT commands, OBD services, PIDs, responses, and safety notes
-- `QUICKSTART.md` — compact setup/run guide
+- `QUICKSTART.md` — compact Linux Mint/Ubuntu setup and field-test runbook
 - `README.md` — project overview
 
 ## Session data
