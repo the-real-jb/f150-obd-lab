@@ -4,6 +4,7 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 export F150_REPO_ROOT="$ROOT"
 export XDG_CONFIG_HOME="$(mktemp -d)"
 export XDG_STATE_HOME="$(mktemp -d)"
+trap 'rm -rf "$XDG_CONFIG_HOME" "$XDG_STATE_HOME"' EXIT
 source "$ROOT/lib/config.sh"; source "$ROOT/lib/logging.sh"; source "$ROOT/lib/safety.sh"
 config_init; config_load; safety_reset
 [[ "$(safety_mode)" == "READ-ONLY" ]]
