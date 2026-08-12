@@ -2,6 +2,8 @@
 
 Terminal tooling for safely interrogating an ELM327-compatible FORScan adapter on the 2004 F-150 diagnostic network.
 
+> **Ready for the first truck field test:** follow [`QUICKSTART.md`](QUICKSTART.md) for the exact Ubuntu setup, HS-CAN connection sequence, dashboard workflow, expected first responses, log locations, and troubleshooting steps.
+
 ## v0.1 architecture
 
 - **Gum + Bash** dashboard and interactive menus.
@@ -9,6 +11,23 @@ Terminal tooling for safely interrogating an ELM327-compatible FORScan adapter o
 - **READ-ONLY mode is always the default.** Unknown commands are blocked locally.
 - **UNRESTRICTED mode** requires explicit confirmation, uses a red prompt, is audited, and always falls back to READ-ONLY on exit.
 - Adapter discovery is dynamic and prefers `/dev/serial/by-id/*` identities over transient `/dev/ttyUSB*` names.
+
+## First field test
+
+The recommended first test is deliberately conservative:
+
+1. Set the manual FORScan adapter to **HS-CAN**.
+2. Plug the adapter into the truck and Ubuntu laptop.
+3. Turn ignition to **RUN**, engine **OFF**.
+4. Launch `./bin/f150-obd`.
+5. Run **System & Dependency Check**.
+6. Confirm **Adapter Information** reports `CONNECTED`.
+7. Run **Vehicle / Protocol Information**.
+8. Run **Quick Diagnostic Probe**.
+9. Preserve the generated session logs/JSON.
+10. After that succeeds, start the engine and repeat the quick probe for live RPM/sensor data.
+
+See [`QUICKSTART.md`](QUICKSTART.md) before heading to the truck.
 
 ## Ubuntu dependencies
 
