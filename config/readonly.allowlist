@@ -1,0 +1,17 @@
+# Documentation for v0.1 read-only command families.
+# Enforcement is implemented in lib/safety.sh.
+ATI
+ATDP
+ATDPN
+ATH0
+ATH1
+ATSP0
+ATSP6
+ATCAF0
+ATCAF1
+ATCFC0
+ATCFC1
+01xx
+03
+09xx
+22xxxx
