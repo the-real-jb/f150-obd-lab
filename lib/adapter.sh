@@ -37,6 +37,8 @@ adapter_refresh_state() {
   case "$first" in
     SELECT$'\t'*)
       IFS=$'\t' read -r _ ADAPTER_STABLE_ID ADAPTER_DEVICE ADAPTER_BAUD ADAPTER_IDENTITY <<< "$first"
+      local baud_cfg; baud_cfg="$(config_get baud)"
+      [[ "$baud_cfg" =~ ^[0-9]+$ ]] && ADAPTER_BAUD="$baud_cfg"
       ADAPTER_STATUS="CONNECTED"
       if [[ "$(config_get preferred_adapter_id)" != "$ADAPTER_STABLE_ID" ]]; then
         config_set preferred_adapter_id "$ADAPTER_STABLE_ID"
