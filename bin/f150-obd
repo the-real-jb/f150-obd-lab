@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+set -u
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export F150_REPO_ROOT="$ROOT"
+source "$ROOT/lib/config.sh"; source "$ROOT/lib/logging.sh"; source "$ROOT/lib/safety.sh"; source "$ROOT/lib/adapter.sh"; source "$ROOT/lib/ui.sh"
+
+config_init; config_load; session_init "$(config_get log_dir)"; safety_reset
+
+if ! ui_require_gum; then
+  echo "gum is required. Install Charmbracelet Gum, then rerun." >&2; exit 1
+fi
+
+rediscover() {
+  local out rc
+  out="$(adapter_refresh_state 2>&1)"; rc=$?
+  if [[ $rc -eq 2 ]]; then adapter_choose_from_discovery "$out" || true; fi
+  [[ "$ADAPTER_STATUS" == CONNECTED ]] && adapter_detect_protocol || true
+}
+rediscover
+
+quick_probe() {
+  [[ "$ADAPTER_STATUS" == CONNECTED ]] || { gum style --foreground 9 "No verified adapter connected."; ui_pause; return; }
+  local out="$F150_SESSION_DIR/probe.json" py probe args=()
+  py="$(config_get python_bin)"; probe="$(config_get probe_path)"
+  [[ "$(config_get protocol)" == 6 ]] && args+=(--force-can6)
+  gum spin --spinner dot --title "Running read-only diagnostic probe..." -- "$py" "$probe" --port "$ADAPTER_DEVICE" --baud "$ADAPTER_BAUD" --timeout "$(config_get timeout)" --json "$out" "${args[@]}"
+  log_event QUICK_PROBE "output=$out"; [[ -f "$out" ]] && gum pager < "$out"; ui_pause
+}
+
+enhanced_probe() {
+  [[ "$ADAPTER_STATUS" == CONNECTED ]] || { gum style --foreground 9 "No verified adapter connected."; ui_pause; return; }
+  local out="$F150_SESSION_DIR/enhanced-probe.json" py probe
+  py="$(config_get python_bin)"; probe="$(config_get probe_path)"
+  gum spin --spinner dot --title "Reading Ford enhanced PID 0x114E..." -- "$py" "$probe" --port "$ADAPTER_DEVICE" --baud "$ADAPTER_BAUD" --timeout "$(config_get timeout)" --enhanced-dpfe --json "$out"
+  log_event ENHANCED_PROBE "output=$out"; [[ -f "$out" ]] && gum pager < "$out"; ui_pause
+}
+
+adapter_info() { printf 'Identity: %s\nStable ID: %s\nDevice: %s\nBaud: %s\nProtocol: %s\nStatus: %s\n' "$ADAPTER_IDENTITY" "$ADAPTER_STABLE_ID" "$ADAPTER_DEVICE" "$ADAPTER_BAUD" "$ADAPTER_PROTOCOL" "$ADAPTER_STATUS" | gum pager; }
+
+change_adapter() { adapter_reset_state; config_set preferred_adapter_id ""; rediscover; }
+
+show_logs() {
+  local file
+  file="$(find "$(config_get log_dir)/sessions" -type f 2>/dev/null | sort -r | gum filter --placeholder "Select log file")" || return
+  [[ -n "$file" ]] && gum pager < "$file"
+}
+
+config_menu() {
+  local choice val
+  choice="$(gum choose "Baud policy" "Protocol policy" "Command timeout" "Reset preferred adapter" "Back")" || return
+  case "$choice" in
+    "Baud policy") val="$(gum input --value "$(config_get baud)" --placeholder "auto or baud")"; config_set baud "$val" ;;
+    "Protocol policy") val="$(gum choose auto 6)"; config_set protocol "$val" ;;
+    "Command timeout") val="$(gum input --value "$(config_get timeout)")"; config_set timeout "$val" ;;
+    "Reset preferred adapter") config_set preferred_adapter_id "" ;;
+  esac
+  safety_reset; config_load
+}
+
+system_check() {
+  local gum_s py_s serial_s access_s
+  command -v gum >/dev/null && gum_s=PASS || gum_s=FAIL
+  command -v "$(config_get python_bin)" >/dev/null && py_s=PASS || py_s=FAIL
+  "$(config_get python_bin)" -c 'import serial' >/dev/null 2>&1 && serial_s=PASS || serial_s=FAIL
+  [[ -z "$ADAPTER_DEVICE" || -r "$ADAPTER_DEVICE" && -w "$ADAPTER_DEVICE" ]] && access_s=PASS || access_s=WARN
+  gum table --columns Check,Status --separator ',' --rows "gum,$gum_s" "python,$py_s" "pyserial,$serial_s" "serial-access,$access_s"
+  [[ "$serial_s" == FAIL ]] && echo "Install: sudo apt install python3-serial"
+  ui_pause
+}
+
+while true; do
+  ui_dashboard
+  action="$(gum choose \
+    "Quick Diagnostic Probe" "Ford Enhanced PID Probe" "ELM Read-Only Console" "ELM Unrestricted Console" \
+    "Adapter Information" "Change Adapter" "Vehicle / Protocol Information" "CAN / OBD Tools" \
+    "Previous Sessions & Logs" "Configuration" "System & Dependency Check" "Exit")" || break
+  case "$action" in
+    "Quick Diagnostic Probe") quick_probe ;;
+    "Ford Enhanced PID Probe") enhanced_probe ;;
+    "ELM Read-Only Console") run_readonly_shell ;;
+    "ELM Unrestricted Console") run_unrestricted_shell ;;
+    "Adapter Information") adapter_info ;;
+    "Change Adapter") change_adapter ;;
+    "Vehicle / Protocol Information") adapter_detect_protocol || true; adapter_info ;;
+    "CAN / OBD Tools") gum style "v0.1 tools: 0100 supported PIDs, 03 DTC read, 0902 VIN, 22xxxx enhanced reads via read-only console."; ui_pause ;;
+    "Previous Sessions & Logs") show_logs ;;
+    "Configuration") config_menu ;;
+    "System & Dependency Check") system_check ;;
+    "Exit") break ;;
+  esac
+done
+safety_reset; log_event SHUTDOWN
