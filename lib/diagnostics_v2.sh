@@ -12,7 +12,7 @@ diagnostic_engine_start() {
   protocol="$(config_get protocol)"
   coproc F150_DIAG_ENGINE {
     cd "$F150_REPO_ROOT" || exit 1
-    "$py" -m f150_obd.engine \
+    "$py" -m f150_obd.runtime \
       --serve-jsonl \
       --port "$ADAPTER_DEVICE" \
       --baud "$ADAPTER_BAUD" \
