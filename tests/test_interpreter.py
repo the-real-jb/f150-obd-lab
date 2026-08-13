@@ -54,7 +54,7 @@ def test_negative_response_is_not_diagnostic_success():
     assert result.service == "22"
     assert result.identifier == "114E"
     assert result.negative_response_code == "12"
-    assert result.confidence == "rejected_on_vehicle"
+    assert result.confidence == "ford_pid_semantics_verified_request_encoding_rejected_on_vehicle"
 
 
 def test_dtc_decoder():
