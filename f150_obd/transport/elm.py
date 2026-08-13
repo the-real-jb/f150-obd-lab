@@ -77,4 +77,5 @@ class ElmSession:
     def initialize(self, protocol: str = "auto") -> list[ElmCommandResponse]:
         commands = ["ATE0", "ATL0", "ATS1", "ATH1", "ATCAF1", "ATCFC1", "ATAT1"]
         commands.append("ATSP6" if str(protocol) == "6" else "ATSP0")
+        commands.append("ATSH7DF")
         return [self.command(command) for command in commands]
