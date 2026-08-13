@@ -1,0 +1,35 @@
+{
+  "schema": "f150-obd.maintenance-definition.v1",
+  "id": "maintenance.clear_emission_dtcs",
+  "name": "Clear/Reset Emission-Related Diagnostic Information",
+  "command": "04",
+  "capability": "fixed_command_only",
+  "vehicle_scope": "2004 Ford F-150 5.4L VIN 5 / legislated OBD-II PCM",
+  "effects": [
+    "clears/resets emission-related diagnostic information covered by SAE J1979 Mode 04",
+    "can make freeze-frame/readiness/adaptive diagnostic information unavailable or reset"
+  ],
+  "pre_capture": ["03", "0101", "0106", "0107", "0108", "0109", "available Mode 02 freeze-frame reads"],
+  "project_safety_interlocks": ["engine RPM must decode to exactly 0", "explicit interactive confirmation"],
+  "post_conditions": ["Mode 03 post-read must be a positive diagnostic response", "no stored emission-related DTCs reported"],
+  "sources": [
+    {
+      "type": "SAE_STANDARD",
+      "document": "SAE J1979_200204",
+      "locator": "Mode 04 — clear/reset emission-related diagnostic information",
+      "url": "https://saemobilus.sae.org/standards/j1979_200204-e-e-diagnostic-test-modes-equivalent-iso-dis-15031-5april-30-2002"
+    },
+    {
+      "type": "FORD_WSM_MIRROR",
+      "document": "2004 F-150 2WD 5.4L VIN 5 service information",
+      "locator": "Powertrain Management / Computers and Control Systems / Reading and Clearing Diagnostic Trouble Codes / With Scan Tool",
+      "url": "https://charm.li/Ford/2004/F%20150%202WD%20Pickup%20V8-5.4L%20SOHC%20VIN%205/Repair%20and%20Diagnosis/"
+    },
+    {
+      "type": "FORD_TSB",
+      "document": "Ford TSB 04-17-4",
+      "locator": "Service Procedure — diagnostic/adaptive information following OBD-II/KAM reset",
+      "url": "https://www.fordservicecontent.com/Ford_Content/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.htm"
+    }
+  ]
+}
