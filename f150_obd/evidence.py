@@ -3,11 +3,35 @@ from __future__ import annotations
 import json
 import threading
 import uuid
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 from .transport.isotp import parse_can_lines
+
+
+_current_origin: ContextVar[str | None] = ContextVar("f150_evidence_origin", default=None)
+_current_mode: ContextVar[str | None] = ContextVar("f150_evidence_mode", default=None)
+_current_transaction: ContextVar[tuple["TransactionRecorder", str, int] | None] = ContextVar(
+    "f150_evidence_transaction", default=None
+)
+
+
+@contextmanager
+def evidence_context(origin: str | None = None, mode: str | None = None) -> Iterator[None]:
+    origin_token = _current_origin.set(origin if origin is not None else _current_origin.get())
+    mode_token = _current_mode.set(mode if mode is not None else _current_mode.get())
+    try:
+        yield
+    finally:
+        _current_mode.reset(mode_token)
+        _current_origin.reset(origin_token)
+
+
+def current_transaction() -> tuple["TransactionRecorder", str, int] | None:
+    return _current_transaction.get()
 
 
 class TransactionRecorder:
@@ -90,8 +114,8 @@ class TransactionRecorder:
                 "ts_tx": ts_tx or self._ts(),
                 "ts_rx": ts_rx or self._ts(),
                 "elapsed_ms": int(elapsed_ms),
-                "origin": origin,
-                "mode": mode,
+                "origin": origin if origin is not None else _current_origin.get(),
+                "mode": mode if mode is not None else _current_mode.get(),
                 "command": command,
                 "request_header": state.get("request_header"),
                 "host_port": host_port,
@@ -102,6 +126,7 @@ class TransactionRecorder:
                 "transport_error": transport_error,
             }
             self._append_event(record)
+            _current_transaction.set((self, transaction_id, sequence))
             return record
 
     def annotate(self, transaction_id: str, sequence: int, interpretation: dict[str, Any]) -> dict[str, Any]:
