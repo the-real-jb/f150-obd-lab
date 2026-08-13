@@ -2,7 +2,7 @@
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export F150_REPO_ROOT="$ROOT"
-source "$ROOT/lib/config.sh"; source "$ROOT/lib/logging.sh"; source "$ROOT/lib/safety.sh"; source "$ROOT/lib/adapter.sh"; source "$ROOT/lib/ui.sh"; source "$ROOT/lib/diagnostics.sh"
+source "$ROOT/lib/config.sh"; source "$ROOT/lib/logging.sh"; source "$ROOT/lib/safety.sh"; source "$ROOT/lib/adapter.sh"; source "$ROOT/lib/ui.sh"; source "$ROOT/lib/diagnostics_v2.sh"
 
 config_init; config_load; session_init "$(config_get log_dir)"; safety_reset
 
@@ -72,7 +72,7 @@ system_check() {
   command -v gum >/dev/null && gum_s=PASS || gum_s=FAIL
   command -v "$(config_get python_bin)" >/dev/null && py_s=PASS || py_s=FAIL
   "$(config_get python_bin)" -c 'import serial' >/dev/null 2>&1 && serial_s=PASS || serial_s=FAIL
-  (cd "$ROOT" && "$(config_get python_bin)" -c 'import f150_obd; import f150_obd.server') >/dev/null 2>&1 && pkg_s=PASS || pkg_s=FAIL
+  (cd "$ROOT" && "$(config_get python_bin)" -c 'import f150_obd; import f150_obd.engine') >/dev/null 2>&1 && pkg_s=PASS || pkg_s=FAIL
   [[ -z "$ADAPTER_DEVICE" || -r "$ADAPTER_DEVICE" && -w "$ADAPTER_DEVICE" ]] && access_s=PASS || access_s=WARN
   printf 'gum,%s\npython,%s\npyserial,%s\ninterpreter,%s\nserial-access,%s\n' "$gum_s" "$py_s" "$serial_s" "$pkg_s" "$access_s" | gum table --columns Check,Status --separator ','
   [[ "$serial_s" == FAIL ]] && echo "Install: sudo apt install python3-serial"
