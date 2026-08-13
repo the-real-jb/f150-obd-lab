@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+STATE_ROOT="${F150_STATE_ROOT:-${XDG_STATE_HOME:-$HOME/.local/state}/f150-obd}"
+SESSION_DIR="${1:-}"
+if [[ -z "$SESSION_DIR" ]]; then
+  SESSION_DIR="$(find "$STATE_ROOT/sessions" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -r | head -n1)"
+fi
+[[ -n "$SESSION_DIR" && -d "$SESSION_DIR" ]] || { echo "No active/recent f150-obd session found." >&2; exit 1; }
+SESSION_ID="$(basename "$SESSION_DIR")"
+PYTHON_BIN="${F150_PYTHON_BIN:-python3}"
+
+if command -v gum >/dev/null 2>&1; then
+  MARKER="$(gum input --prompt "Marker > " --placeholder "IDLE_STABLE or another short label")"
+  [[ -n "${MARKER// }" ]] || exit 0
+  NOTE="$(gum input --prompt "Note > " --placeholder "optional context")"
+else
+  read -r -p "Marker: " MARKER
+  [[ -n "${MARKER// }" ]] || exit 0
+  read -r -p "Note (optional): " NOTE
+fi
+
+ARGS=(--session-dir "$SESSION_DIR" --session-id "$SESSION_ID" --name "$MARKER")
+[[ -n "${NOTE:-}" ]] && ARGS+=(--note "$NOTE")
+cd "$ROOT"
+"$PYTHON_BIN" -m f150_obd.marker_cli "${ARGS[@]}"
