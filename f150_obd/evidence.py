@@ -15,9 +15,12 @@ class TransactionRecorder:
 
     The recorder is intentionally below semantic decoding. A transaction is
     persisted whether the response is understood, malformed, negative, or empty.
+    Interpretation is appended as a separate correlated event so the original
+    transaction evidence never needs to be rewritten.
     """
 
     SCHEMA = "f150-obd.transaction.v2"
+    INTERPRETATION_SCHEMA = "f150-obd.interpretation.v2"
 
     def __init__(self, session_dir: str | Path | None, session_id: str | None = None) -> None:
         self.session_dir = Path(session_dir).expanduser() if session_dir else None
@@ -44,6 +47,13 @@ class TransactionRecorder:
     def _next_identity(self) -> tuple[int, str]:
         self._sequence += 1
         return self._sequence, f"tx-{self._sequence:06d}-{uuid.uuid4().hex[:12]}"
+
+    def _append_event(self, event: dict[str, Any]) -> None:
+        if not self.session_dir:
+            return
+        path = self.session_dir / "transactions.ndjson"
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(event, separators=(",", ":"), sort_keys=True) + "\n")
 
     @staticmethod
     def _frames(raw_rx: str) -> list[dict[str, str]]:
@@ -91,8 +101,18 @@ class TransactionRecorder:
                 "frames": self._frames(raw_rx),
                 "transport_error": transport_error,
             }
-            if self.session_dir:
-                path = self.session_dir / "transactions.ndjson"
-                with path.open("a", encoding="utf-8") as handle:
-                    handle.write(json.dumps(record, separators=(",", ":"), sort_keys=True) + "\n")
+            self._append_event(record)
             return record
+
+    def annotate(self, transaction_id: str, sequence: int, interpretation: dict[str, Any]) -> dict[str, Any]:
+        event = {
+            "schema": self.INTERPRETATION_SCHEMA,
+            "ts": self._ts(),
+            "session_id": self.session_id,
+            "transaction_id": transaction_id,
+            "sequence": int(sequence),
+            "interpretation": interpretation,
+        }
+        with self._lock:
+            self._append_event(event)
+        return event
