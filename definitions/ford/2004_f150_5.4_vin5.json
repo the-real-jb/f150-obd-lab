@@ -1,0 +1,34 @@
+{
+  "schema": "f150-obd.definition-registry.v1",
+  "vehicle": "2004 Ford F-150 2WD 5.4L SOHC VIN 5",
+  "sources": [
+    {
+      "source_id": "ford_wsm_2004_f150_5.4_vin5_charm",
+      "authority": "secondary_mirror_of_factory_service_data",
+      "publisher": "Ford Motor Company",
+      "host": "Operation CHARM",
+      "url": "https://charm.li/Ford/2004/F%20150%202WD%20Pickup%20V8-5.4L%20SOHC%20VIN%205/Repair%20and%20Diagnosis/",
+      "accessed_at": "2026-08-12"
+    },
+    {
+      "source_id": "ford_tsb_04_17_4",
+      "authority": "ford_service_content",
+      "publisher": "Ford Motor Company",
+      "url": "https://www.fordservicecontent.com/Ford_Content/pubs/content/~WT/~MUS~LEN/3602/tsb04-17-04.htm"
+    }
+  ],
+  "definitions": [
+    {
+      "id": "ford.2004.f150.longft",
+      "name": "LONGFT",
+      "service": null,
+      "identifier": null,
+      "formula": null,
+      "units": "%",
+      "source_id": "ford_tsb_04_17_4",
+      "confidence": "semantic_name_verified_wire_mapping_pending",
+      "note": "Ford terminology verified; use SAE J1979 generic LTFT PIDs 07/09 for currently verified wire values."
+    }
+  ],
+  "active_commands": []
+}
