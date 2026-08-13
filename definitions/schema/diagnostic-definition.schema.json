@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/f150-obd/diagnostic-definition.schema.json",
+  "title": "F150 OBD Diagnostic Definition",
+  "type": "object",
+  "required": ["id", "name", "confidence"],
+  "properties": {
+    "id": {"type": "string"},
+    "name": {"type": "string"},
+    "service": {"type": ["string", "null"]},
+    "identifier": {"type": ["string", "null"]},
+    "metric": {"type": ["string", "null"]},
+    "formula": {"type": ["string", "null"]},
+    "units": {"type": ["string", "null"]},
+    "source": {"type": ["object", "null"]},
+    "source_id": {"type": ["string", "null"]},
+    "confidence": {"type": "string"}
+  }
+}
