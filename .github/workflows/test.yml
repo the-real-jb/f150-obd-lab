@@ -1,0 +1,23 @@
+name: test
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip pytest pyserial
+      - name: Python tests
+        run: python -m pytest -q
+      - name: Python syntax
+        run: python -m py_compile elm327_probe.py elm327_backend.py f150_obd/*.py f150_obd/decode/*.py f150_obd/transport/*.py
+      - name: Bash syntax
+        run: bash -n bin/f150-obd lib/*.sh tests/shell/smoke.sh
