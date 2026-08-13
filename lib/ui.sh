@@ -8,14 +8,15 @@ ui_pause() { gum input --placeholder "Press Enter to return" >/dev/null || true;
 
 ui_dashboard() {
   clear; ui_title; printf '\n'
-  gum table --columns "Field,Value" --separator ',' --rows \
+  printf '%s\n' \
     "Adapter,${ADAPTER_IDENTITY:-—}" \
     "Device,${ADAPTER_DEVICE:-—}" \
-    "Baud,${ADAPTER_BAUD:-—}" \
-    "Protocol,${ADAPTER_PROTOCOL:-—}" \
+    "Host Baud,${ADAPTER_BAUD:-—}" \
+    "Vehicle Protocol,${ADAPTER_PROTOCOL:-—}" \
     "Vehicle,$([[ "$ADAPTER_STATUS" == CONNECTED ]] && echo Connected || echo Disconnected)" \
     "Mode,$(safety_mode)" \
-    "Session,${F150_SESSION_ID:-—}"
+    "Session,${F150_SESSION_ID:-—}" |
+    gum table --columns "Field,Value" --separator ','
 }
 
 ui_blocked() { gum style --foreground 9 --bold "BLOCKED"; printf '%s\n' "Command was NOT sent to the adapter."; }
