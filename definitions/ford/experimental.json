@@ -2,20 +2,20 @@
   "schema": "f150-obd.definition-registry.v1",
   "definitions": [
     {
-      "id": "ford.experimental.22.114e",
+      "id": "ford.experimental.request.22.114e",
       "service": "22",
       "identifier": "114E",
-      "name": "Unknown enhanced identifier 0x114E",
-      "metric": null,
+      "name": "Experimental request encoding for Ford PID DPFEGR 0x114E",
+      "metric": "dpfegr",
       "formula": null,
-      "units": null,
+      "units": "V",
       "source": {
-        "type": "VEHICLE_OBSERVED",
-        "document": "enhanced-probe.json",
-        "section": "request 22114E"
+        "type": "VEHICLE_OBSERVED_PLUS_FORD_PID_TABLE",
+        "document": "2004 F-150 5.4L VIN 5 Ford PID List + enhanced-probe.json",
+        "section": "DPFEGR PID 114E; exploratory request 22114E"
       },
-      "confidence": "rejected_on_vehicle",
-      "note": "Observed response 7E8 03 7F 22 12. Do not classify as a verified Ford DID or assume UDS semantics."
+      "confidence": "ford_pid_semantics_verified_request_encoding_rejected_on_vehicle",
+      "note": "Ford service information identifies PID 114E as Differential Pressure Feedback EGR Input in volts. The exploratory request encoding 22 11 4E returned 7E8 03 7F 22 12, so the 0x22 request form is not promoted as a verified way to read this PID. Do not infer modern UDS semantics."
     }
   ]
 }
