@@ -36,6 +36,9 @@ class ElmSession:
         )
         self.serial.reset_input_buffer()
         self.serial.reset_output_buffer()
+        # Preserve the original adapter-settle allowance once per session,
+        # rather than imposing it before every diagnostic request.
+        time.sleep(0.08)
         return self
 
     def close(self) -> None:
