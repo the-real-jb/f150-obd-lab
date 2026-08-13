@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 
-# Load the shared UI flows, then override only the engine launcher with the
-# hardened v0.2 entrypoint. This keeps Bash free of protocol logic.
 source "$F150_REPO_ROOT/lib/diagnostics.sh"
 
 diagnostic_engine_start() {
   [[ "$ADAPTER_STATUS" == CONNECTED ]] || return 1
   diagnostic_engine_stop >/dev/null 2>&1 || true
+  manifest_update_adapter >/dev/null 2>&1 || true
   local py protocol
   py="$(_diag_python)"
   protocol="$(config_get protocol)"
