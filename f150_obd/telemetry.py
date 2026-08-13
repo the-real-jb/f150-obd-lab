@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .evidence import current_transaction
 from .model import DiagnosticResult
 
 
@@ -70,6 +71,11 @@ class TelemetryWriter:
             handle.write(json.dumps(value, separators=(",", ":"), sort_keys=True) + "\n")
 
     def write_result(self, result: DiagnosticResult, session_id: str | None = None) -> None:
+        correlated = current_transaction()
+        if correlated is not None:
+            recorder, transaction_id, sequence = correlated
+            recorder.annotate(transaction_id, sequence, result.to_dict())
+
         raw_event = {
             "schema": "f150-obd.raw.v1",
             "ts": self._ts(),
