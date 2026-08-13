@@ -36,6 +36,7 @@ class DefinitionRegistry:
     def _load(self) -> None:
         for rel in (
             "definitions/obd/j1979_200204.json",
+            "definitions/obd/j1979_capabilities.json",
             "definitions/ford/2004_f150_5.4_vin5.json",
             "definitions/ford/experimental.json",
         ):
