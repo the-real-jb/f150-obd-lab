@@ -1,0 +1,21 @@
+{
+  "schema": "f150-obd.definition-registry.v1",
+  "definitions": [
+    {
+      "id": "ford.experimental.22.114e",
+      "service": "22",
+      "identifier": "114E",
+      "name": "Unknown enhanced identifier 0x114E",
+      "metric": null,
+      "formula": null,
+      "units": null,
+      "source": {
+        "type": "VEHICLE_OBSERVED",
+        "document": "enhanced-probe.json",
+        "section": "request 22114E"
+      },
+      "confidence": "rejected_on_vehicle",
+      "note": "Observed response 7E8 03 7F 22 12. Do not classify as a verified Ford DID or assume UDS semantics."
+    }
+  ]
+}
