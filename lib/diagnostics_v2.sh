@@ -24,3 +24,12 @@ diagnostic_engine_start() {
   F150_ENGINE_OUT="${F150_DIAG_ENGINE[0]}"
   F150_ENGINE_IN="${F150_DIAG_ENGINE[1]}"
 }
+
+record_session_marker() {
+  local marker="$1" note="${2:-}" py args
+  [[ -n "${F150_SESSION_DIR:-}" && -n "$marker" ]] || return 1
+  py="$(_diag_python)"
+  args=(--session-dir "$F150_SESSION_DIR" --session-id "$F150_SESSION_ID" --name "$marker")
+  [[ -n "$note" ]] && args+=(--note "$note")
+  (cd "$F150_REPO_ROOT" && "$py" -m f150_obd.marker_cli "${args[@]}")
+}
