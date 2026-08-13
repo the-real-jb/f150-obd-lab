@@ -1,0 +1,25 @@
+{
+  "schema": "f150-obd.definition-registry.v1",
+  "source": {
+    "type": "SAE_STANDARD",
+    "document": "SAE J1979_200204",
+    "url": "https://saemobilus.sae.org/standards/j1979_200204-e-e-diagnostic-test-modes-equivalent-iso-dis-15031-5april-30-2002"
+  },
+  "definitions": [
+    {"id":"sae.j1979.01.01","service":"01","identifier":"01","name":"Monitor status since DTCs cleared","metric":"monitor_status","formula":"monitor_status","units":null,"confidence":"authoritative"},
+    {"id":"sae.j1979.01.04","service":"01","identifier":"04","name":"Calculated engine load","metric":"engine_load","formula":"A*100/255","units":"%","confidence":"authoritative"},
+    {"id":"sae.j1979.01.05","service":"01","identifier":"05","name":"Engine coolant temperature","metric":"coolant_temp","formula":"A-40","units":"degC","confidence":"authoritative"},
+    {"id":"sae.j1979.01.06","service":"01","identifier":"06","name":"Short-term fuel trim Bank 1","metric":"stft_b1","formula":"(A-128)*100/128","units":"%","confidence":"authoritative"},
+    {"id":"sae.j1979.01.07","service":"01","identifier":"07","name":"Long-term fuel trim Bank 1","metric":"ltft_b1","formula":"(A-128)*100/128","units":"%","confidence":"authoritative"},
+    {"id":"sae.j1979.01.08","service":"01","identifier":"08","name":"Short-term fuel trim Bank 2","metric":"stft_b2","formula":"(A-128)*100/128","units":"%","confidence":"authoritative"},
+    {"id":"sae.j1979.01.09","service":"01","identifier":"09","name":"Long-term fuel trim Bank 2","metric":"ltft_b2","formula":"(A-128)*100/128","units":"%","confidence":"authoritative"},
+    {"id":"sae.j1979.01.0c","service":"01","identifier":"0C","name":"Engine RPM","metric":"engine_rpm","formula":"(256*A+B)/4","units":"rpm","confidence":"authoritative"},
+    {"id":"sae.j1979.01.0d","service":"01","identifier":"0D","name":"Vehicle speed","metric":"vehicle_speed","formula":"A","units":"km/h","confidence":"authoritative"},
+    {"id":"sae.j1979.01.0e","service":"01","identifier":"0E","name":"Ignition timing advance","metric":"timing_advance","formula":"A/2-64","units":"deg","confidence":"authoritative"},
+    {"id":"sae.j1979.01.0f","service":"01","identifier":"0F","name":"Intake air temperature","metric":"intake_air_temp","formula":"A-40","units":"degC","confidence":"authoritative"},
+    {"id":"sae.j1979.01.10","service":"01","identifier":"10","name":"Mass airflow","metric":"maf","formula":"(256*A+B)/100","units":"g/s","confidence":"authoritative"},
+    {"id":"sae.j1979.01.11","service":"01","identifier":"11","name":"Absolute throttle position","metric":"throttle_position","formula":"A*100/255","units":"%","confidence":"authoritative"},
+    {"id":"sae.j1979.01.20","service":"01","identifier":"20","name":"Supported PIDs 21-40","metric":"supported_pids_21_40","formula":"bitmap32","units":null,"confidence":"authoritative"},
+    {"id":"sae.j1979.09.02","service":"09","identifier":"02","name":"Vehicle Identification Number","metric":"vin","formula":"ascii_vin","units":null,"confidence":"authoritative"}
+  ]
+}
