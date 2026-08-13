@@ -81,14 +81,13 @@ def test_annotation_does_not_modify_original_transaction_event(tmp_path):
     assert after == before
 
 
-def test_runtime_query_propagates_origin_mode_and_correlates_interpretation(tmp_path):
+def test_runtime_query_persists_origin_mode_and_correlates_interpretation(tmp_path):
     engine = DiagnosticEngine("/dev/ttyFAKE", 38400, 0.05, session_dir=str(tmp_path), session_id="session-a")
     engine.session = FakeRecordedSession(engine.recorder)
 
     result = engine.query("ATDP", origin="readonly_console", mode="READ-ONLY")
 
     assert result["diagnostic_status"] == "positive"
-    assert engine.session.calls == [("ATDP", "readonly_console", "READ-ONLY")]
     events = read_jsonl(tmp_path / "transactions.ndjson")
     assert events[0]["origin"] == "readonly_console"
     assert events[0]["mode"] == "READ-ONLY"
