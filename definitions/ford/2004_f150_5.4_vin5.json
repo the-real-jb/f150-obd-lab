@@ -1,6 +1,6 @@
 {
   "schema": "f150-obd.definition-registry.v1",
-  "vehicle": "2004 Ford F-150 2WD 5.4L SOHC VIN 5",
+  "vehicle": "2004 Ford F-150 5.4L SOHC VIN 5",
   "sources": [
     {
       "source_id": "ford_wsm_2004_f150_5.4_vin5_charm",
@@ -11,6 +11,15 @@
       "accessed_at": "2026-08-12"
     },
     {
+      "source_id": "ford_pid_list_2004_f150_5.4_vin5_4wd_charm",
+      "authority": "secondary_mirror_of_factory_service_data",
+      "publisher": "Ford Motor Company",
+      "host": "Operation CHARM",
+      "url": "https://charm.li/Ford/2004/F%20150%204WD%20Pickup%20V8-5.4L%20SOHC%20VIN%205/Repair%20and%20Diagnosis/Powertrain%20Management/Computers%20and%20Control%20Systems/Testing%20and%20Inspection/Scan%20Tool%20Testing%20and%20Procedures/Ford%20PID%20List/",
+      "accessed_at": "2026-08-13",
+      "applicability_note": "Same model year, engine and VIN engine code; 4WD service tree used for table-image extraction. Do not promote drivetrain-specific entries to 2WD without cross-validation."
+    },
+    {
       "source_id": "ford_tsb_04_17_4",
       "authority": "ford_service_content",
       "publisher": "Ford Motor Company",
@@ -19,16 +28,36 @@
   ],
   "definitions": [
     {
-      "id": "ford.2004.f150.longft",
-      "name": "LONGFT",
+      "id": "ford.2004.f150.dpfegr.114e",
+      "name": "DPFEGR",
+      "description": "Differential Pressure Feedback EGR Input",
       "service": null,
-      "identifier": null,
+      "identifier": "114E",
       "formula": null,
-      "units": "%",
-      "source_id": "ford_tsb_04_17_4",
-      "confidence": "semantic_name_verified_wire_mapping_pending",
-      "note": "Ford terminology verified; use SAE J1979 generic LTFT PIDs 07/09 for currently verified wire values."
-    }
+      "units": "V",
+      "source_id": "ford_pid_list_2004_f150_5.4_vin5_4wd_charm",
+      "confidence": "ford_pid_number_and_semantics_verified_request_encoding_pending"
+    },
+    {"id":"ford.2004.f150.ect.1139","name":"ECT","description":"Engine Coolant Temperature Input","service":null,"identifier":"1139","formula":null,"units":"degrees","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.ectv.114d","name":"ECT V","description":"Engine Coolant Temperature Input","service":null,"identifier":"114D","formula":null,"units":"V","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.cht.1624","name":"CHT","description":"Cylinder Head Temperature Input","service":null,"identifier":"1624","formula":null,"units":"degrees","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.iat.1123","name":"IAT","description":"Intake Air Temperature Input","service":null,"identifier":"1123","formula":null,"units":"degrees","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.iat2.16a8","name":"IAT2","description":"Intake Air Temperature Sensor 2 Input","service":null,"identifier":"16A8","formula":null,"units":"degrees","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.longft1.1156","name":"LONGFT1","description":"Long Term Fuel Trim Bank 1","service":null,"identifier":"1156","formula":null,"units":"%","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.longft2.1157","name":"LONGFT2","description":"Long Term Fuel Trim Bank 2","service":null,"identifier":"1157","formula":null,"units":"%","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.shrtft1.1158","name":"SHRTFT1","description":"Short Term Fuel Trim Bank 1","service":null,"identifier":"1158","formula":null,"units":"%","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.shrtft2.1159","name":"SHRTFT2","description":"Short Term Fuel Trim Bank 2","service":null,"identifier":"1159","formula":null,"units":"%","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.rpm.1165","name":"RPM","description":"Engine Speed Based Upon CKP Input","service":null,"identifier":"1165","formula":null,"units":"RPM","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.sparkadv.116b","name":"SPARKADV","description":"Spark Advance Desired","service":null,"identifier":"116B","formula":null,"units":"degrees","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.maf.1671","name":"MAF","description":"Mass Airflow Rate Input","service":null,"identifier":"1671","formula":null,"units":"grams","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.ftp.1667","name":"FTP","description":"Fuel Tank Pressure Input","service":null,"identifier":"1667","formula":null,"units":"in.H2O","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.frp.168c","name":"FRP","description":"Engine Injector Pressure Input","service":null,"identifier":"168C","formula":null,"units":"PSI","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.o2s11.1173","name":"O2S11","description":"Bank 1 Sensor 1 O2S Input","service":null,"identifier":"1173","formula":null,"units":"V","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.o2s12.1174","name":"O2S12","description":"Bank 1 Sensor 2 O2S Input","service":null,"identifier":"1174","formula":null,"units":"V","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.o2s21.1175","name":"O2S21","description":"Bank 2 Sensor 1 O2S Input","service":null,"identifier":"1175","formula":null,"units":"V","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.o2s22.1176","name":"O2S22","description":"Bank 2 Sensor 2 O2S Input","service":null,"identifier":"1176","formula":null,"units":"V","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.tp.17b6","name":"TP","description":"Throttle Position","service":null,"identifier":"17B6","formula":null,"units":"%","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"},
+    {"id":"ford.2004.f150.vss.11c1","name":"VSS","description":"Vehicle Speed","service":null,"identifier":"11C1","formula":null,"units":"MPH","source_id":"ford_pid_list_2004_f150_5.4_vin5_4wd_charm","confidence":"ford_pid_number_and_semantics_verified_request_encoding_pending"}
   ],
   "active_commands": []
 }
