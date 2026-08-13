@@ -1,0 +1,16 @@
+{
+  "schema": "f150-obd.definition-registry.v1",
+  "source": {
+    "type": "SAE_STANDARD",
+    "document": "SAE J1979_200204",
+    "url": "https://saemobilus.sae.org/standards/j1979_200204-e-e-diagnostic-test-modes-equivalent-iso-dis-15031-5april-30-2002"
+  },
+  "definitions": [
+    {"id":"sae.j1979.01.00","service":"01","identifier":"00","name":"Supported PIDs 01-20","metric":"supported_pids_01_20","formula":"bitmap32","units":null,"confidence":"authoritative"},
+    {"id":"sae.j1979.01.40","service":"01","identifier":"40","name":"Supported PIDs 41-60","metric":"supported_pids_41_60","formula":"bitmap32","units":null,"confidence":"authoritative"},
+    {"id":"sae.j1979.01.60","service":"01","identifier":"60","name":"Supported PIDs 61-80","metric":"supported_pids_61_80","formula":"bitmap32","units":null,"confidence":"authoritative"},
+    {"id":"sae.j1979.01.80","service":"01","identifier":"80","name":"Supported PIDs 81-A0","metric":"supported_pids_81_a0","formula":"bitmap32","units":null,"confidence":"authoritative"},
+    {"id":"sae.j1979.01.a0","service":"01","identifier":"A0","name":"Supported PIDs A1-C0","metric":"supported_pids_a1_c0","formula":"bitmap32","units":null,"confidence":"authoritative"},
+    {"id":"sae.j1979.01.c0","service":"01","identifier":"C0","name":"Supported PIDs C1-E0","metric":"supported_pids_c1_e0","formula":"bitmap32","units":null,"confidence":"authoritative"}
+  ]
+}
